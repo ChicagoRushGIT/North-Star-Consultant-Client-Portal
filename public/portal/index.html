@@ -1,0 +1,663 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>North Star client portal</title>
+<meta name="claude:search" content="A private client portal for a youth sports consulting firm, in navy and gold. Clients and consultants sign in to see an accountability chart of deadlines and owners, a calendar of meetings that syncs to Google Calendar, and guidance notes. It works like a lightweight project tracker or client dashboard.">
+<meta name="robots" content="noindex,nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Jost:wght@400;500;600&display=swap" rel="stylesheet">
+<style>:root{color-scheme:light;--navy:#0F2340;--navy2:#16305a;--gold:#C8A24A;--gold2:#a8862f;--bg:#f3f5f9;--card:#fff;--ink:#0F2340;--mute:#55637a;--line:#dfe4ec;--ok:#1f7a4d;--late:#c27c0e;--miss:#b3261e}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Jost,system-ui,sans-serif}
+h1,h2,h3{font-family:"Playfair Display",Georgia,serif;line-height:1.15;margin:0 0 .4em}
+h1{font-size:clamp(28px,3.6vw,40px)}h2{font-size:24px}h3{font-size:18px}
+p{margin:0 0 .8em}a{color:var(--navy)}
+button,input,select,textarea{font:inherit;color:inherit}
+input,select,textarea{border:1px solid var(--line);background:#fff;border-radius:4px;padding:10px 12px;min-height:44px;width:100%;font-size:16px}
+textarea{min-height:110px;resize:vertical}
+input:focus,select:focus,textarea:focus,button:focus-visible{outline:2px solid var(--gold);outline-offset:1px}
+label{display:grid;gap:4px;font-size:14px;font-weight:500}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 18px;border-radius:4px;border:1px solid transparent;background:var(--navy);color:#fff;font-weight:600;cursor:pointer;text-decoration:none;font-size:15px}
+.btn:hover{background:var(--navy2)}.btn.gold{background:var(--gold);color:var(--navy)}.btn.gold:hover{background:#d6b25d}
+.btn.ghost{background:#fff;color:var(--navy);border-color:var(--line)}.btn.ghost:hover{border-color:var(--gold)}
+.btn.danger{background:#fff;color:var(--miss);border-color:#e7c3c0}.btn.sm{min-height:36px;padding:0 12px;font-size:14px}
+.muted{color:var(--mute)}.small{font-size:13px}
+.hidden{display:none!important}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+
+/* sign in */
+.login{min-height:100vh;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);background:var(--navy)}
+.login .art{position:relative;overflow:hidden;display:grid;place-items:center;color:#fff;padding:40px}
+.login .art svg.big{width:min(70%,420px);height:auto;color:#fff}
+.login .art p{position:absolute;bottom:32px;left:40px;right:40px;color:#c9d2e2;font-size:15px}
+.login form{background:#fff;display:grid;align-content:center;gap:16px;padding:clamp(28px,6vw,80px)}
+.login form .logo{display:flex;align-items:center;gap:12px;margin-bottom:12px}
+.login form .logo svg{width:52px;height:52px;color:var(--navy)}
+.login .err{color:var(--miss);min-height:1.4em;font-size:14px}
+.demo-note{background:#fbf5e6;border:1px solid #ecd9a6;padding:10px 12px;border-radius:4px;font-size:14px}
+@media(max-width:820px){.login{grid-template-columns:minmax(0,1fr)}.login .art{display:none}}
+
+/* app shell */
+.top{background:var(--navy);color:#fff;position:sticky;top:0;z-index:30}
+.bar{display:flex;align-items:center;gap:16px;padding:10px clamp(14px,3vw,28px);max-width:1400px;margin:0 auto;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;color:#fff;text-decoration:none;margin-right:auto}
+.brand svg{width:40px;height:40px}
+.brand b{font:700 18px "Playfair Display",serif;letter-spacing:.06em}.brand span{display:block;font-size:12px;color:var(--gold);font-weight:600}
+.bar select{width:auto;min-width:200px;background:var(--navy2);color:#fff;border-color:#2c4673}
+.who{display:flex;align-items:center;gap:10px;font-size:14px}
+.av{width:34px;height:34px;border-radius:50%;background:var(--gold);color:var(--navy);display:grid;place-items:center;font-weight:700;font-size:13px;flex:none}
+.tabs{display:flex;gap:2px;max-width:1400px;margin:0 auto;padding:0 clamp(8px,3vw,22px);overflow-x:auto}
+.tabs a{color:#c9d2e2;text-decoration:none;padding:12px 14px;font-weight:500;border-bottom:3px solid transparent;white-space:nowrap}
+.tabs a:hover{color:#fff}.tabs a.on{color:#fff;border-bottom-color:var(--gold)}
+.demo-bar{background:var(--gold);color:var(--navy);text-align:center;font-size:13px;font-weight:600;padding:5px}
+main{max-width:1400px;margin:0 auto;padding:clamp(18px,3vw,32px) clamp(14px,3vw,28px) 60px}
+.head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:12px;margin-bottom:20px}
+.head .kick{color:var(--gold2);font-weight:600;font-size:14px;margin:0 0 4px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:20px}
+.grid2{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:18px}
+@media(max-width:900px){.grid2{grid-template-columns:minmax(0,1fr)}}
+
+/* overview */
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-bottom:18px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:16px 18px;border-top:3px solid var(--gold)}
+.stat b{display:block;font:700 32px/1.1 "Playfair Display",serif}.stat span{font-size:14px;color:var(--mute)}
+.stat.bad{border-top-color:var(--miss)}.stat.bad b{color:var(--miss)}
+@media(max-width:760px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.prog{height:8px;background:#e7ebf2;border-radius:4px;overflow:hidden;margin-top:8px}.prog i{display:block;height:100%;background:var(--gold)}
+.list{display:grid;gap:0}
+.li{display:grid;grid-template-columns:64px minmax(0,1fr) auto;gap:14px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
+.li:last-child{border-bottom:0}
+.date{background:var(--bg);border-radius:4px;text-align:center;padding:6px 0;line-height:1.1}
+.date b{display:block;font:700 22px "Playfair Display",serif}.date span{font-size:12px;text-transform:uppercase;color:var(--mute);font-weight:600}
+.date.gold{background:#f7efd9}.date.navy{background:var(--navy);color:#fff}.date.navy span{color:var(--gold)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}
+.chip{font-size:12px;padding:2px 8px;border-radius:20px;background:#eef1f6;color:var(--mute);font-weight:500}
+.chip.ok{background:#e3f2ea;color:var(--ok)}.chip.late{background:#fbefd9;color:var(--late)}.chip.miss{background:#f8e1df;color:var(--miss)}.chip.phase{background:#f7efd9;color:var(--gold2)}
+.note{border-left:3px solid var(--gold);padding:4px 0 4px 14px}
+.note .meta{font-size:13px;color:var(--mute);margin-bottom:6px}
+.note p{white-space:pre-line}
+
+/* accountability chart */
+.legend{display:flex;flex-wrap:wrap;gap:14px;font-size:14px;align-items:center}
+.legend i{display:inline-block;width:18px;height:18px;border-radius:3px;vertical-align:-4px;margin-right:6px}
+.chartwrap{overflow:auto;background:#fff;border:1px solid var(--line);border-radius:6px;max-height:70vh}
+table.chart{border-collapse:separate;border-spacing:0;font-size:14px}
+.chart th,.chart td{border-bottom:1px solid var(--line);border-right:1px solid var(--line);padding:0}
+.chart thead th{position:sticky;top:0;background:var(--navy);color:#fff;z-index:2;vertical-align:bottom}
+.chart th.col{width:118px;min-width:118px;padding:10px 8px;text-align:left;font-weight:500;cursor:pointer}
+.chart th.col:hover{background:var(--navy2)}
+.chart th.col small{display:block;color:var(--gold);font-weight:600;font-size:12px}
+.chart th.col span{display:block;font-size:13px;line-height:1.25;margin-top:2px}
+.chart th.col.past{background:#1d3157}
+.chart .pcol{position:sticky;left:0;background:#fff;z-index:1;min-width:190px;padding:10px 14px;text-align:left}
+.chart thead .pcol{z-index:3;background:var(--navy)}
+.chart .pcol b{display:block;font-weight:600}.chart .pcol span{font-size:12px;color:var(--mute)}
+.chart td.c{height:56px;text-align:center}
+.cell{width:100%;height:100%;min-height:56px;border:0;background:transparent;cursor:pointer;font-weight:600;font-size:13px}
+.cell:hover{background:#f6f1e3}
+.cell.x{background:#e3f2ea;color:var(--ok)}.cell.Late{background:#fbefd9;color:var(--late)}.cell.Missed{background:#f8e1df;color:var(--miss)}.cell.NA{background:#f1f3f6;color:var(--mute)}
+.cell.due{box-shadow:inset 0 0 0 2px #e4a9a4;color:var(--miss)}
+td.na{background:repeating-linear-gradient(135deg,#f6f7f9 0 6px,#fff 6px 12px)}
+.chart td.score{padding:8px 14px;min-width:110px;font-weight:600}
+.pop{position:fixed;z-index:60;background:#fff;border:1px solid var(--line);border-radius:6px;box-shadow:0 14px 36px rgba(15,35,64,.22);padding:6px;display:grid;min-width:170px}
+.pop button{border:0;background:none;text-align:left;padding:9px 12px;border-radius:4px;cursor:pointer;font-size:15px}
+.pop button:hover{background:var(--bg)}
+.pop .t{font-size:12px;color:var(--mute);padding:6px 12px 4px}
+
+/* calendar */
+.calhead{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-bottom:12px}
+.calhead h2{margin:0 auto 0 0}
+.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));background:var(--line);gap:1px;border:1px solid var(--line);border-radius:6px;overflow:hidden}
+.cal .dow{background:var(--navy);color:#fff;font-size:13px;font-weight:600;padding:8px;text-align:center}
+.day{background:#fff;min-height:112px;padding:6px;display:flex;flex-direction:column;gap:4px}
+.day.out{background:#f8f9fb}.day.out .n{color:#aab3c2}
+.day .n{font-size:13px;font-weight:600;color:var(--mute)}
+.day.today .n{background:var(--gold);color:var(--navy);border-radius:50%;width:24px;height:24px;display:grid;place-items:center}
+.ev{display:block;width:100%;text-align:left;border:0;border-radius:3px;padding:3px 6px;font-size:12px;line-height:1.3;cursor:pointer;background:var(--navy);color:#fff;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ev.event{background:#2e5b9a}.ev.due{background:#f7efd9;color:#6b5418;border-left:3px solid var(--gold)}
+@media(max-width:700px){.day{min-height:70px}.ev{font-size:0;height:8px;padding:0}.cal .dow{font-size:11px;padding:6px 2px}}
+.sub{background:#fff;border:1px solid var(--line);border-left:4px solid var(--gold);border-radius:6px;padding:16px 18px;margin-top:18px}
+.copyrow{display:flex;gap:8px;margin-top:8px}.copyrow input{font-size:13px;font-family:ui-monospace,monospace}
+
+/* modal */
+.modal{position:fixed;inset:0;background:rgba(10,21,38,.55);z-index:70;display:grid;place-items:center;padding:16px}
+.modal .box{background:#fff;border-radius:8px;width:min(620px,100%);max-height:90vh;overflow:auto;padding:24px;border-top:4px solid var(--gold)}
+.modal .row{display:flex;flex-wrap:wrap;gap:10px;justify-content:flex-end;margin-top:18px}
+.f2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.f3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+@media(max-width:560px){.f2,.f3{grid-template-columns:minmax(0,1fr)}}
+.form{display:grid;gap:12px}
+.checks{display:flex;flex-wrap:wrap;gap:8px 16px}.checks label{display:flex;align-items:center;gap:6px;font-weight:400}
+.checks input{width:18px;height:18px;min-height:0}
+
+/* settings */
+.set{display:grid;gap:18px}
+.tbl{width:100%;border-collapse:collapse;font-size:14px}
+.tbl th{text-align:left;font-size:13px;color:var(--mute);font-weight:600;padding:8px;border-bottom:2px solid var(--line)}
+.tbl td{padding:8px;border-bottom:1px solid var(--line);vertical-align:top}
+.scroll{overflow-x:auto}
+.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:var(--navy);color:#fff;padding:12px 18px;border-radius:6px;z-index:80;box-shadow:0 10px 30px rgba(0,0,0,.25);font-size:15px}
+.toast.err{background:var(--miss)}
+</style></head><body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="em" viewBox="0 0 200 200"><path d="M154.07 174.43 A92 92 0 0 1 45.92 174.43" fill="none" stroke="currentColor" stroke-width="6.0" stroke-linecap="butt" stroke-linejoin="miter"/>
+<path d="M25.57 154.07 A92 92 0 1 1 174.43 154.07" fill="none" stroke="currentColor" stroke-width="6.0" stroke-linecap="butt" stroke-linejoin="miter"/>
+<path d="M24.00 100.00 A76 76 0 0 1 176.00 100.00" fill="none" stroke="currentColor" stroke-width="4.5" stroke-linecap="butt" stroke-linejoin="miter"/>
+<path d="M86.80 174.84 A76 76 0 0 1 24.00 100.00" fill="none" stroke="currentColor" stroke-width="4.5" stroke-linecap="butt" stroke-linejoin="miter"/>
+<path d="M176.00 100.00 A76 76 0 0 1 165.81 138.00" fill="none" stroke="currentColor" stroke-width="4.5" stroke-linecap="butt" stroke-linejoin="miter"/>
+<path d="M48.00 100.00 A52 52 0 0 1 78.02 52.87" fill="none" stroke="currentColor" stroke-width="4.5" stroke-linecap="butt" stroke-linejoin="miter"/>
+<path d="M152.00 100.00 A52 52 0 0 1 121.97 147.12" fill="none" stroke="currentColor" stroke-width="4.5" stroke-linecap="butt" stroke-linejoin="miter"/>
+<path d="M21.75 100.0 H92.5 M107.5 100.0 H178.25" fill="none" stroke="currentColor" stroke-width="4.5" stroke-linecap="butt" stroke-linejoin="miter"/>
+<path d="M46.26 46.26 L94.69 94.69 M105.30 105.30 L153.74 153.74" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="butt" stroke-linejoin="miter"/>
+<path d="M100.0 62 V92.5 M100.0 107.5 V158" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="butt" stroke-linejoin="miter"/>
+<path d="M100.0 26 L109.0 46 L100.0 62 L91.0 46 Z" fill="none" stroke="#C8A24A" stroke-width="3.5" stroke-linecap="butt" stroke-linejoin="miter"/>
+<path d="M100.0 33 V55" fill="none" stroke="#C8A24A" stroke-width="2.0" stroke-linecap="butt" stroke-linejoin="miter"/>
+<circle cx="100.0" cy="100.0" r="7.5" fill="none" stroke="currentColor" stroke-width="4.5"/>
+<path d="M89.0 138 L100.0 128 L111.0 138" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="butt" stroke-linejoin="miter"/>
+<path d="M89.0 148 L100.0 138 L111.0 148" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="butt" stroke-linejoin="miter"/>
+<path d="M89.0 158 L100.0 148 L111.0 158" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="butt" stroke-linejoin="miter"/></symbol></svg>
+
+<div id="login" class="login hidden">
+  <div class="art"><svg class="big" viewBox="0 0 200 200" aria-hidden="true"><use href="#em"/></svg><p>Guidance, deadlines and meetings for the organizations we work with, in one place.</p></div>
+  <form id="loginForm" autocomplete="on">
+    <div class="logo"><svg class="" viewBox="0 0 200 200" aria-hidden="true"><use href="#em"/></svg><div><b style="font:700 20px 'Playfair Display',serif;letter-spacing:.06em">NORTH STAR</b><div class="small" style="color:var(--gold2);font-weight:600">Client portal</div></div></div>
+    <h1>Sign in</h1>
+    <p id="demoNote" class="demo-note hidden">This is a preview with sample data. Pick any name; the passcode is <b>demo</b>. Changes stay in this browser tab.</p>
+    <label>Your name<input id="lname" required autocomplete="username" placeholder="First and last name"></label>
+    <label>Passcode<input id="lcode" type="password" required autocomplete="current-password"></label>
+    <p id="lerr" class="err" role="alert"></p>
+    <button class="btn" type="submit">Sign in</button>
+    <p class="small muted">Lost your passcode? Ask your North Star contact for a new one.</p>
+    <p class="small"><a href="/">← Back to northstarsportsconsultants.com</a></p>
+  </form>
+</div>
+
+<div id="app" class="hidden">
+  <div id="demobar" class="demo-bar hidden">Preview with sample data · changes are not saved</div>
+  <header class="top"><div class="bar">
+    <a class="brand" href="#overview"><svg class="" viewBox="0 0 200 200" aria-hidden="true"><use href="#em"/></svg><div><b>NORTH STAR</b><span>Client portal</span></div></a>
+    <select id="clientSel" aria-label="Client"></select>
+    <div class="who" id="who"></div>
+    <button class="btn ghost sm" id="out">Sign out</button>
+  </div><nav class="tabs" id="tabs"></nav></header>
+  <main id="main"></main>
+</div>
+<script type="application/json" id="seed">{"users": [{"id": "michael", "name": "Michael Cockroft", "role": "consultant", "title": "Managing Director", "client": null}, {"id": "murray", "name": "Murray Findlay", "role": "consultant", "title": "Managing Director", "client": null}, {"id": "david", "name": "David Parker", "role": "consultant", "title": "Managing Director", "client": null}, {"id": "lee", "name": "Lee Picton", "role": "client", "title": "Client lead", "client": "picton"}, {"id": "harry", "name": "Harry Jewitt", "role": "client", "title": "Client team", "client": "picton"}, {"id": "will", "name": "Will Leighton", "role": "client", "title": "Client team", "client": "picton"}], "clients": [{"id": "picton", "name": "Lee Picton’s organization"}], "docs": {"picton": {"people": [{"id": "lee", "name": "Lee Picton", "role": "Client lead"}, {"id": "harry", "name": "Harry Jewitt", "role": "Role to confirm"}, {"id": "will", "name": "Will Leighton", "role": "Role to confirm"}], "deadlines": [{"id": "d1", "title": "Goals & priorities agreed", "due": "2027-01-15", "phase": "Discover", "guidance": "Come to the kickoff with your top three goals for the next 12 months and the biggest obstacle to each. We’ll agree the priorities together and lock them in here.", "appliesTo": "all"}, {"id": "d2", "title": "Org chart & role descriptions", "due": "2027-01-29", "phase": "Discover", "guidance": "Send a current org chart and a one-paragraph description of each paid role: what they own, who they report to, and how their success is measured.", "appliesTo": ["lee"]}, {"id": "d3", "title": "Budget draft for next season", "due": "2027-02-12", "phase": "Design", "guidance": "Draft revenue and expense lines for next season using last season’s actuals as the starting point. Flag anything you are unsure about rather than leaving it out.", "appliesTo": ["lee", "harry"]}, {"id": "d4", "title": "Registration & tryout plan", "due": "2027-02-26", "phase": "Design", "guidance": "Dates, pricing, communication timeline and who owns each step. Use the template in Guidance and share a draft before the monthly check-in.", "appliesTo": "all"}, {"id": "d5", "title": "Coach education plan", "due": "2027-03-12", "phase": "Implement", "guidance": "List every coach with their current license and the next course they should take, with a target date. Include onboarding for new coaches.", "appliesTo": ["will"]}, {"id": "d6", "title": "Spring marketing calendar", "due": "2027-03-26", "phase": "Implement", "guidance": "Map every post, email and announcement for March to June against the season calendar. Hannah will review it with you.", "appliesTo": ["harry"]}, {"id": "d7", "title": "Q1 review pre-work", "due": "2027-04-09", "phase": "Evaluate", "guidance": "Score each priority from 1 to 5, add a sentence on what worked and what didn’t, and bring two questions for the review meeting.", "appliesTo": "all"}, {"id": "d8", "title": "Field & facility allocation plan", "due": "2027-04-23", "phase": "Implement", "guidance": "Show which teams use which fields and times, and where you are short. We’ll look for savings and growth space together.", "appliesTo": ["lee", "will"]}, {"id": "d9", "title": "Staff recruiting & onboarding plan", "due": "2027-05-14", "phase": "Sustain", "guidance": "Roles to fill before next season, where you will advertise, interview steps and a first-30-days onboarding checklist.", "appliesTo": ["lee"]}, {"id": "d10", "title": "Mid-year review", "due": "2027-06-11", "phase": "Evaluate", "guidance": "Full review of progress against the goals agreed in January. Pre-work goes out two weeks before.", "appliesTo": "all"}], "events": [{"id": "e1", "title": "Intro call", "date": "2026-12-18", "start": "10:00", "end": "10:45", "type": "meeting", "location": "Video call", "notes": "Introductions, how the portal works, and dates for the kickoff."}, {"id": "e2", "title": "Kickoff workshop", "date": "2027-01-08", "start": "09:00", "end": "12:00", "type": "meeting", "location": "On site", "notes": "Goals, priorities and first 90-day plan. All three of you, please."}, {"id": "e3", "title": "Monthly check-in", "date": "2027-02-09", "start": "11:00", "end": "12:00", "type": "meeting", "location": "Video call", "notes": "Review open deadlines and anything blocked."}, {"id": "e4", "title": "Monthly check-in", "date": "2027-03-09", "start": "11:00", "end": "12:00", "type": "meeting", "location": "Video call", "notes": ""}, {"id": "e5", "title": "Coach education evening", "date": "2027-03-18", "start": "18:30", "end": "20:30", "type": "event", "location": "Club facility", "notes": "Session for all coaches, led by North Star."}, {"id": "e6", "title": "Q1 review meeting", "date": "2027-04-16", "start": "10:00", "end": "11:30", "type": "meeting", "location": "On site", "notes": "Bring the Q1 pre-work."}, {"id": "e7", "title": "Monthly check-in", "date": "2027-05-11", "start": "11:00", "end": "12:00", "type": "meeting", "location": "Video call", "notes": ""}], "guidance": [{"id": "g1", "date": "2026-12-16", "by": "Michael Cockroft", "title": "Welcome to your North Star portal", "body": "Everything we agree lives here. The Accountability tab shows each deadline and who owns it: mark your own cells when something is done, or Late if it slipped. The Calendar tab has every meeting and event, and you can add it to your own Google Calendar from there. Guidance notes like this one explain what we need and why."}, {"id": "g2", "date": "2026-12-16", "by": "Michael Cockroft", "title": "Before the kickoff workshop", "body": "Please think about your top three goals for the next 12 months and the biggest obstacle to each. Short bullet points are fine. We’ll use them to set the first deadlines together."}], "marks": {}, "feedKey": ""}}}</script>
+<script>{
+// ---------- helpers ----------
+const $ = (s, r = document) => r.querySelector(s);
+const esc = (v) => String(v ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const uid = () => Math.random().toString(36).slice(2, 9);
+const pad = (n) => String(n).padStart(2, "0");
+const todayStr = () => { const d = new Date(); return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`; };
+const parse = (s) => { const [y, m, d] = s.split("-").map(Number); return new Date(y, m - 1, d); };
+const MON = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+const MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+const fmtDate = (s) => { if (!s) return ""; const d = parse(s); return `${MON[d.getMonth()]} ${d.getDate()}, ${d.getFullYear()}`; };
+const fmtTime = (t) => { if (!t) return ""; let [h, m] = t.split(":").map(Number); const ap = h >= 12 ? "pm" : "am"; h = h % 12 || 12; return `${h}${m ? ":" + pad(m) : ""}${ap}`; };
+const initials = (n) => n.split(/\s+/).map((w) => w[0]).slice(0, 2).join("").toUpperCase();
+const daysBetween = (a, b) => Math.round((parse(b) - parse(a)) / 864e5);
+const PHASES = ["Discover", "Design", "Implement", "Evaluate", "Sustain"];
+const MARKS = [["x", "Done"], ["Late", "Late"], ["Missed", "Missed"], ["N/A", "Not needed"]];
+const markLabel = (v) => ({ x: "✓ Done", Late: "Late", Missed: "Missed", "N/A": "N/A" }[v] || "");
+
+function toast(msg, err) {
+  const t = document.createElement("div"); t.className = "toast" + (err ? " err" : ""); t.textContent = msg;
+  document.body.appendChild(t); setTimeout(() => t.remove(), 3200);
+}
+
+// ---------- API (live on Netlify, or an in-browser demo when there is no backend) ----------
+const S = { demo: false, user: null, code: "", clients: [], users: [], client: null, doc: null, tab: "overview", month: null };
+const DEMO = JSON.parse($("#seed").textContent);
+let demoDB = null;
+const sess = { get() { try { return JSON.parse(sessionStorage.getItem("ns-portal") || "null"); } catch { return null; } },
+  set(v) { try { v ? sessionStorage.setItem("ns-portal", JSON.stringify(v)) : sessionStorage.removeItem("ns-portal"); } catch {} } };
+
+async function detect() {
+  try {
+    const r = await fetch("/api/portal?action=me", { headers: { "x-user": "", "x-passcode": "" } });
+    const ct = r.headers.get("content-type") || "";
+    S.demo = !ct.includes("application/json");
+  } catch { S.demo = true; }
+  if (S.demo) {
+    demoDB = structuredClone(DEMO);
+    for (const k of Object.keys(demoDB.docs)) demoDB.docs[k].feedKey = "demo-feed-key-only";
+  }
+}
+
+async function api(method, params, body) {
+  if (S.demo) return demoApi(method, params, body);
+  const q = new URLSearchParams(params || {}).toString();
+  const r = await fetch("/api/portal" + (q ? "?" + q : ""), {
+    method, headers: { "content-type": "application/json", "x-user": S.user ? S.user.name : S.pending, "x-passcode": S.code },
+    body: body ? JSON.stringify(body) : undefined,
+  });
+  let data = {};
+  try { data = await r.json(); } catch {}
+  if (!r.ok) throw new Error(data.error || "Something went wrong.");
+  return data;
+}
+
+function demoApi(method, params, body) {
+  const db = demoDB;
+  const who = (S.user ? S.user.name : S.pending || "").toLowerCase();
+  const user = db.users.find((u) => u.id === who || u.name.toLowerCase() === who);
+  if (!user || S.code !== "demo") throw new Error("In the demo, pick a name from the list and use the passcode demo.");
+  const see = (c) => user.role === "consultant" || user.client === c;
+  const pub = (u) => ({ ...u, hasPasscode: true });
+  if (method === "GET") {
+    if (params.action === "me") return { user: pub(user), clients: db.clients.filter((c) => see(c.id)), users: user.role === "consultant" ? db.users.map(pub) : undefined };
+    if (!see(params.client)) throw new Error("No access.");
+    return { doc: structuredClone(db.docs[params.client] ||= { people: [], deadlines: [], events: [], guidance: [], marks: {}, feedKey: "demo" }) };
+  }
+  const b = body, doc = () => (db.docs[b.client] ||= { people: [], deadlines: [], events: [], guidance: [], marks: {}, feedKey: "demo" });
+  const cons = () => { if (user.role !== "consultant") throw new Error("Only North Star consultants can do that."); };
+  switch (b.action) {
+    case "mark": { const d = doc(); if (!b.value) delete d.marks[b.key]; else d.marks[b.key] = { v: b.value, by: user.name, at: new Date().toISOString() }; return { doc: structuredClone(d) }; }
+    case "setSection": cons(); doc()[b.section] = structuredClone(b.value); return { doc: structuredClone(doc()) };
+    case "resetFeed": cons(); doc().feedKey = "demo-" + uid(); return { doc: structuredClone(doc()) };
+    case "saveClient": cons(); if (b.id) db.clients.find((c) => c.id === b.id).name = b.name; else db.clients.push({ id: "c" + uid(), name: b.name }); return { clients: db.clients };
+    case "deleteClient": cons(); db.clients = db.clients.filter((c) => c.id !== b.id); return { clients: db.clients };
+    case "saveUser": { cons(); let u = db.users.find((x) => x.id === b.id); if (!u) { u = { id: "u" + uid() }; db.users.push(u); }
+      Object.assign(u, { name: b.name, role: b.role, title: b.title, client: b.role === "client" ? b.client : null }); return { users: db.users.map(pub) }; }
+    case "deleteUser": cons(); db.users = db.users.filter((u) => u.id !== b.id); return { users: db.users.map(pub) };
+  }
+  throw new Error("Bad request.");
+}
+
+// ---------- sign in ----------
+async function signIn(name, code) {
+  S.pending = name; S.code = code;
+  const me = await api("GET", { action: "me" });
+  S.user = me.user; S.clients = me.clients; S.users = me.users || [];
+  const saved = sess.get();
+  S.client = (S.clients.find((c) => c.id === (saved && saved.client)) || S.clients[0] || {}).id || null;
+  sess.set({ name: S.user.name, code, client: S.client });
+  await loadDoc();
+  showApp();
+}
+function signOut() { sess.set(null); S.user = null; S.code = ""; location.hash = ""; location.reload(); }
+
+async function loadDoc() {
+  S.doc = S.client ? (await api("GET", { action: "doc", client: S.client })).doc : null;
+}
+async function post(body, okMsg) {
+  try {
+    const r = await api("POST", null, body);
+    if (r.doc) S.doc = r.doc;
+    if (r.clients) S.clients = r.clients;
+    if (r.users) S.users = r.users;
+    if (okMsg) toast(okMsg);
+    render();
+    return r;
+  } catch (e) { toast(e.message, true); throw e; }
+}
+
+// ---------- layout ----------
+const isCons = () => S.user && S.user.role === "consultant";
+const clientName = () => (S.clients.find((c) => c.id === S.client) || {}).name || "No client selected";
+const TABS = [["overview", "Overview"], ["chart", "Accountability"], ["calendar", "Calendar"], ["guidance", "Guidance"], ["settings", "Settings"]];
+
+function showApp() {
+  $("#login").classList.add("hidden"); $("#app").classList.remove("hidden");
+  $("#demobar").classList.toggle("hidden", !S.demo);
+  $("#who").innerHTML = `<span class="av">${esc(initials(S.user.name))}</span><span>${esc(S.user.name)}<br><span class="muted small" style="color:#c9d2e2">${isCons() ? "North Star" : esc(clientName())}</span></span>`;
+  const sel = $("#clientSel");
+  sel.classList.toggle("hidden", !isCons());
+  sel.innerHTML = S.clients.map((c) => `<option value="${esc(c.id)}"${c.id === S.client ? " selected" : ""}>${esc(c.name)}</option>`).join("");
+  route();
+}
+function route() {
+  const h = location.hash.slice(1);
+  S.tab = TABS.some(([k]) => k === h) && (h !== "settings" || isCons()) ? h : "overview";
+  $("#tabs").innerHTML = TABS.filter(([k]) => k !== "settings" || isCons())
+    .map(([k, l]) => `<a href="#${k}" class="${k === S.tab ? "on" : ""}">${l}</a>`).join("");
+  render();
+}
+function render() {
+  const m = $("#main");
+  if (!S.user) return;
+  if (!S.doc && S.tab !== "settings") { m.innerHTML = `<div class="card"><h2>No clients yet</h2><p>Add your first client in Settings.</p></div>`; return; }
+  ({ overview: vOverview, chart: vChart, calendar: vCalendar, guidance: vGuidance, settings: vSettings })[S.tab](m);
+}
+
+// ---------- shared data helpers ----------
+const applies = (d, pid) => d.appliesTo === "all" || (Array.isArray(d.appliesTo) && d.appliesTo.includes(pid));
+const owners = (d) => S.doc.people.filter((p) => applies(d, p.id));
+const mark = (pid, did) => S.doc.marks[`${pid}|${did}`];
+function deadlineState(d) {
+  const ps = owners(d); if (!ps.length) return "none";
+  const ms = ps.map((p) => mark(p.id, d.id)?.v);
+  if (ms.every((v) => v === "x" || v === "N/A")) return "done";
+  if (ms.some((v) => v === "Missed")) return "missed";
+  if (d.due < todayStr()) return "overdue";
+  return "open";
+}
+const sortedDeadlines = () => [...S.doc.deadlines].sort((a, b) => a.due.localeCompare(b.due));
+const sortedEvents = () => [...S.doc.events].sort((a, b) => (a.date + a.start).localeCompare(b.date + b.start));
+const dateBox = (s, cls = "") => { const d = parse(s); return `<div class="date ${cls}"><span>${MON[d.getMonth()]}</span><b>${d.getDate()}</b></div>`; };
+const stateChip = (st) => ({ done: '<span class="chip ok">Complete</span>', missed: '<span class="chip miss">Missed</span>', overdue: '<span class="chip miss">Overdue</span>', open: '<span class="chip">Open</span>', none: "" }[st]);
+
+// ---------- Overview ----------
+function vOverview(m) {
+  const t = todayStr(), dls = sortedDeadlines();
+  let cells = 0, done = 0;
+  for (const d of dls) for (const p of owners(d)) { if (d.due <= t || mark(p.id, d.id)) { cells++; const v = mark(p.id, d.id)?.v; if (v === "x" || v === "N/A") done++; } }
+  const pct = cells ? Math.round((done / cells) * 100) : 0;
+  const overdue = dls.filter((d) => ["overdue", "missed"].includes(deadlineState(d))).length;
+  const soon = dls.filter((d) => d.due >= t && daysBetween(t, d.due) <= 30 && deadlineState(d) !== "done").length;
+  const nextEv = sortedEvents().find((e) => e.date >= t);
+  const upcomingD = dls.filter((d) => deadlineState(d) !== "done" && d.due >= t).slice(0, 5);
+  const upcomingE = sortedEvents().filter((e) => e.date >= t).slice(0, 4);
+  const latest = [...S.doc.guidance].sort((a, b) => b.date.localeCompare(a.date))[0];
+  m.innerHTML = `
+  <div class="head"><div><p class="kick">${isCons() ? "Client overview" : "Welcome back, " + esc(S.user.name.split(" ")[0])}</p><h1>${esc(clientName())}</h1></div>
+  ${isCons() ? `<a class="btn gold" href="#calendar" id="ovAdd">Schedule a meeting</a>` : ""}</div>
+  <div class="stats">
+    <div class="stat"><b>${pct}%</b><span>of due items complete</span><div class="prog"><i style="width:${pct}%"></i></div></div>
+    <div class="stat"><b>${soon}</b><span>deadlines in the next 30 days</span></div>
+    <div class="stat${overdue ? " bad" : ""}"><b>${overdue}</b><span>overdue or missed</span></div>
+    <div class="stat"><b>${nextEv ? esc(MON[parse(nextEv.date).getMonth()] + " " + parse(nextEv.date).getDate()) : "—"}</b><span>${nextEv ? "next: " + esc(nextEv.title) : "no meetings scheduled"}</span></div>
+  </div>
+  <div class="grid2">
+    <div class="card"><h2>Coming up</h2><div class="list">${upcomingD.map((d) => `
+      <div class="li">${dateBox(d.due, "gold")}<div><b>${esc(d.title)}</b><div class="chips"><span class="chip phase">${esc(d.phase)}</span>${owners(d).map((p) => `<span class="chip">${esc(p.name)}</span>`).join("")}</div></div>
+      <button class="btn ghost sm" data-dl="${esc(d.id)}">Guidance</button></div>`).join("") || `<p class="muted">Nothing open. Nice work.</p>`}</div>
+      <p style="margin:14px 0 0"><a href="#chart">Open the accountability chart →</a></p></div>
+    <div style="display:grid;gap:18px;align-content:start">
+      <div class="card"><h2>Meetings &amp; events</h2><div class="list">${upcomingE.map((e) => `
+        <div class="li">${dateBox(e.date, "navy")}<div><b>${esc(e.title)}</b><div class="muted small">${esc(fmtTime(e.start))}${e.end ? "–" + esc(fmtTime(e.end)) : ""}${e.location ? " · " + esc(e.location) : ""}</div></div>
+        <button class="btn ghost sm" data-ev="${esc(e.id)}">Details</button></div>`).join("") || `<p class="muted">No meetings scheduled yet.</p>`}</div></div>
+      ${latest ? `<div class="card"><h2>Latest guidance</h2><div class="note"><div class="meta">${esc(fmtDate(latest.date))} · ${esc(latest.by)}</div><h3>${esc(latest.title)}</h3><p>${esc(latest.body)}</p></div><p style="margin:10px 0 0"><a href="#guidance">All guidance →</a></p></div>` : ""}
+    </div>
+  </div>`;
+  m.querySelectorAll("[data-dl]").forEach((b) => b.onclick = () => showDeadline(b.dataset.dl));
+  m.querySelectorAll("[data-ev]").forEach((b) => b.onclick = () => showEvent(b.dataset.ev));
+  const add = $("#ovAdd"); if (add) add.onclick = (e) => { e.preventDefault(); editEvent(null, todayStr()); };
+}
+
+// ---------- Accountability chart ----------
+function vChart(m) {
+  const t = todayStr(), dls = sortedDeadlines(), ps = S.doc.people;
+  m.innerHTML = `
+  <div class="head"><div><p class="kick">Who is responsible for what, and when</p><h1>Accountability chart</h1></div>
+  <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn ghost" id="csv">Export CSV</button>${isCons() ? `<a class="btn" href="#settings">Edit deadlines &amp; people</a>` : ""}</div></div>
+  <div class="legend" style="margin-bottom:12px">
+    <span><i style="background:#e3f2ea"></i>Done</span><span><i style="background:#fbefd9"></i>Late</span><span><i style="background:#f8e1df"></i>Missed</span>
+    <span><i style="background:#f1f3f6"></i>Not needed</span><span><i style="box-shadow:inset 0 0 0 2px #e4a9a4"></i>Due, not marked</span>
+    <span><i style="background:repeating-linear-gradient(135deg,#eef0f3 0 4px,#fff 4px 8px)"></i>Doesn’t apply</span>
+    <span class="muted">Click a cell to mark it. Click a deadline for its guidance.</span></div>
+  <div class="chartwrap"><table class="chart"><thead><tr><th class="pcol">Person</th>
+  ${dls.map((d) => `<th class="col${d.due < t ? " past" : ""}" data-dl="${esc(d.id)}"><small>${esc(fmtDate(d.due).replace(/, \d+$/, ""))} · ${esc(d.phase)}</small><span>${esc(d.title)}</span></th>`).join("")}
+  <th class="pcol" style="position:static">Score</th></tr></thead><tbody>
+  ${ps.map((p) => {
+    let due = 0, ok = 0;
+    const tds = dls.map((d) => {
+      if (!applies(d, p.id)) return `<td class="c na" title="Doesn’t apply"></td>`;
+      const mk = mark(p.id, d.id), v = mk?.v || "";
+      if (d.due <= t || v) { due++; if (v === "x" || v === "N/A") ok++; }
+      const cls = v ? (v === "N/A" ? "NA" : v) : (d.due < t ? "due" : "");
+      const tip = mk ? `${markLabel(v)} · ${mk.by}, ${fmtDate(mk.at.slice(0, 10))}` : (d.due < t ? "Due, not marked" : "Open");
+      return `<td class="c"><button class="cell ${cls}" data-p="${esc(p.id)}" data-d="${esc(d.id)}" title="${esc(tip)}">${v ? esc(markLabel(v)) : (d.due < t ? "Due" : "")}</button></td>`;
+    }).join("");
+    return `<tr><th class="pcol"><b>${esc(p.name)}</b><span>${esc(p.role)}</span></th>${tds}<td class="score">${due ? `${ok}/${due}` : "—"}<div class="prog"><i style="width:${due ? (ok / due) * 100 : 0}%"></i></div></td></tr>`;
+  }).join("")}
+  </tbody></table></div>
+  ${!ps.length ? `<p class="muted" style="margin-top:12px">No people on this chart yet.${isCons() ? " Add them in Settings." : ""}</p>` : ""}`;
+  m.querySelectorAll("th[data-dl]").forEach((th) => th.onclick = () => showDeadline(th.dataset.dl));
+  m.querySelectorAll(".cell").forEach((b) => b.onclick = (e) => cellMenu(e, b.dataset.p, b.dataset.d));
+  $("#csv").onclick = exportCSV;
+}
+function cellMenu(e, pid, did) {
+  document.querySelectorAll(".pop").forEach((x) => x.remove());
+  const p = S.doc.people.find((x) => x.id === pid), d = S.doc.deadlines.find((x) => x.id === did);
+  const pop = document.createElement("div"); pop.className = "pop";
+  pop.innerHTML = `<div class="t">${esc(p.name)} · ${esc(d.title)}</div>` + MARKS.map(([v, l]) => `<button data-v="${v}">${l}</button>`).join("") + `<button data-v="">Clear</button>`;
+  document.body.appendChild(pop);
+  const r = e.currentTarget.getBoundingClientRect();
+  pop.style.left = Math.min(r.left, innerWidth - pop.offsetWidth - 8) + "px";
+  pop.style.top = (r.bottom + pop.offsetHeight > innerHeight ? r.top - pop.offsetHeight : r.bottom) + "px";
+  pop.querySelectorAll("button").forEach((b) => b.onclick = async () => { pop.remove(); await post({ action: "mark", client: S.client, key: `${pid}|${did}`, value: b.dataset.v }); });
+  setTimeout(() => document.addEventListener("click", function off(ev) { if (!pop.contains(ev.target)) { pop.remove(); document.removeEventListener("click", off); } }), 0);
+}
+function exportCSV() {
+  const dls = sortedDeadlines();
+  const q = (v) => `"${String(v ?? "").replace(/"/g, '""')}"`;
+  const rows = [["Person", "Role", ...dls.map((d) => `${d.due} ${d.title}`)].map(q).join(",")];
+  for (const p of S.doc.people) rows.push([p.name, p.role, ...dls.map((d) => applies(d, p.id) ? markLabel(mark(p.id, d.id)?.v).replace("✓ ", "") : "-")].map(q).join(","));
+  const text = rows.join("\n");
+  try {
+    const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([text], { type: "text/csv" }));
+    a.download = `${clientName()} accountability.csv`; a.click();
+  } catch {}
+  navigator.clipboard?.writeText(text).then(() => toast("CSV downloaded (and copied, in case downloads are blocked)."), () => {});
+}
+
+// ---------- Calendar ----------
+function vCalendar(m) {
+  if (!S.month) { const d = new Date(); S.month = [d.getFullYear(), d.getMonth()]; }
+  const [y, mo] = S.month, first = new Date(y, mo, 1), start = new Date(y, mo, 1 - ((first.getDay() + 6) % 7));
+  const t = todayStr(), items = {};
+  for (const e of S.doc.events) (items[e.date] ||= []).push({ kind: e.type, id: e.id, label: `${fmtTime(e.start)} ${e.title}`.trim(), sort: e.start || "00" });
+  for (const d of S.doc.deadlines) (items[d.due] ||= []).push({ kind: "due", id: d.id, label: `Due: ${d.title}`, sort: "99" });
+  let cells = "";
+  const weeks = Math.ceil((((first.getDay() + 6) % 7) + new Date(y, mo + 1, 0).getDate()) / 7);
+  for (let i = 0; i < weeks * 7; i++) {
+    const d = new Date(start); d.setDate(start.getDate() + i);
+    const ds = `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+    const its = (items[ds] || []).sort((a, b) => a.sort.localeCompare(b.sort));
+    cells += `<div class="day${d.getMonth() !== mo ? " out" : ""}${ds === t ? " today" : ""}" data-date="${ds}"><span class="n">${d.getDate()}</span>${its.map((x) => `<button class="ev ${x.kind}" data-k="${x.kind}" data-id="${esc(x.id)}" title="${esc(x.label)}">${esc(x.label)}</button>`).join("")}</div>`;
+  }
+  const feed = `${location.origin}/api/calendar?c=${encodeURIComponent(S.client)}&k=${encodeURIComponent(S.doc.feedKey || "")}`;
+  const up = sortedEvents().filter((e) => e.date >= t).slice(0, 8);
+  m.innerHTML = `
+  <div class="head"><div><p class="kick">Meetings, events and deadlines</p><h1>Calendar</h1></div>${isCons() ? `<button class="btn gold" id="addEv">Add meeting or event</button>` : ""}</div>
+  <div class="calhead"><h2>${MONTHS[mo]} ${y}</h2><button class="btn ghost sm" id="prev" aria-label="Previous month">←</button><button class="btn ghost sm" id="today">Today</button><button class="btn ghost sm" id="next" aria-label="Next month">→</button></div>
+  <div class="legend" style="margin-bottom:10px"><span><i style="background:var(--navy)"></i>Meeting</span><span><i style="background:#2e5b9a"></i>Event</span><span><i style="background:#f7efd9;border-left:3px solid var(--gold)"></i>Deadline</span>${isCons() ? `<span class="muted">Double-click a day to add a meeting.</span>` : ""}</div>
+  <div class="cal">${["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"].map((d) => `<div class="dow">${d}</div>`).join("")}${cells}</div>
+  <div class="grid2" style="margin-top:18px">
+    <div class="card"><h2>Upcoming</h2><div class="list">${up.map((e) => `<div class="li">${dateBox(e.date, "navy")}<div><b>${esc(e.title)}</b><div class="muted small">${esc(fmtTime(e.start))}${e.end ? "–" + esc(fmtTime(e.end)) : ""}${e.location ? " · " + esc(e.location) : ""}</div></div><button class="btn ghost sm" data-ev="${esc(e.id)}">Details</button></div>`).join("") || `<p class="muted">Nothing scheduled.</p>`}</div></div>
+    <div class="sub"><h3>See this in Google Calendar</h3>
+      <p class="small">Every meeting and deadline here shows up in your own calendar and updates on its own. In Google Calendar on a computer: <b>Other calendars → + → From URL</b>, paste the link, then <b>Add calendar</b>. Google refreshes it every few hours.</p>
+      <div class="copyrow"><input id="feed" readonly value="${esc(S.demo ? "Available once the portal is live on Netlify" : feed)}" aria-label="Calendar link"><button class="btn sm" id="copyFeed"${S.demo ? " disabled" : ""}>Copy</button></div>
+      <p class="small muted" style="margin:8px 0 0">Keep this link private: anyone with it can see this calendar.</p></div>
+  </div>`;
+  $("#prev").onclick = () => { S.month = mo ? [y, mo - 1] : [y - 1, 11]; render(); };
+  $("#next").onclick = () => { S.month = mo < 11 ? [y, mo + 1] : [y + 1, 0]; render(); };
+  $("#today").onclick = () => { S.month = null; render(); };
+  m.querySelectorAll(".ev").forEach((b) => b.onclick = () => b.dataset.k === "due" ? showDeadline(b.dataset.id) : showEvent(b.dataset.id));
+  m.querySelectorAll("[data-ev]").forEach((b) => b.onclick = () => showEvent(b.dataset.ev));
+  $("#copyFeed").onclick = () => navigator.clipboard.writeText(feed).then(() => toast("Link copied."), () => { $("#feed").select(); toast("Select the link and copy it.", true); });
+  if (isCons()) {
+    $("#addEv").onclick = () => editEvent(null, t);
+    m.querySelectorAll(".day").forEach((d) => d.ondblclick = () => editEvent(null, d.dataset.date));
+  }
+}
+function gcalLink(e) {
+  const d = e.date.replace(/-/g, "");
+  const dates = e.start ? `${d}T${e.start.replace(":", "")}00/${d}T${(e.end || e.start).replace(":", "")}00` : `${d}/${d}`;
+  const p = new URLSearchParams({ action: "TEMPLATE", text: e.title, dates, details: e.notes || "", location: e.location || "", ctz: "America/Chicago" });
+  return "https://calendar.google.com/calendar/render?" + p.toString();
+}
+
+// ---------- modals ----------
+function modal(html, wire) {
+  const w = document.createElement("div"); w.className = "modal";
+  w.innerHTML = `<div class="box" role="dialog" aria-modal="true">${html}</div>`;
+  document.body.appendChild(w);
+  const close = () => { w.remove(); document.removeEventListener("keydown", key); };
+  const key = (e) => { if (e.key === "Escape") close(); };
+  document.addEventListener("keydown", key);
+  w.onclick = (e) => { if (e.target === w) close(); };
+  w.querySelectorAll("[data-close]").forEach((b) => b.onclick = close);
+  wire && wire(w, close);
+  const f = w.querySelector("input,textarea,select,button"); f && f.focus();
+}
+function showEvent(id) {
+  const e = S.doc.events.find((x) => x.id === id); if (!e) return;
+  modal(`<p class="muted small" style="margin:0">${e.type === "event" ? "Event" : "Meeting"}</p><h2>${esc(e.title)}</h2>
+    <p><b>${esc(fmtDate(e.date))}</b>${e.start ? ` · ${esc(fmtTime(e.start))}${e.end ? "–" + esc(fmtTime(e.end)) : ""} (Central)` : ""}${e.location ? `<br>${esc(e.location)}` : ""}</p>
+    ${e.notes ? `<p style="white-space:pre-line">${esc(e.notes)}</p>` : ""}
+    <div class="row">${isCons() ? `<button class="btn danger" id="del">Delete</button><button class="btn ghost" id="edit">Edit</button>` : ""}<a class="btn gold" href="${esc(gcalLink(e))}" target="_blank" rel="noopener">Add to Google Calendar</a><button class="btn ghost" data-close>Close</button></div>`,
+    (w, close) => {
+      if (!isCons()) return;
+      w.querySelector("#edit").onclick = () => { close(); editEvent(e); };
+      w.querySelector("#del").onclick = async () => { close(); await post({ action: "setSection", client: S.client, section: "events", value: S.doc.events.filter((x) => x.id !== id) }, "Deleted."); };
+    });
+}
+function editEvent(e, date) {
+  const ev = e || { id: "e" + uid(), title: "", date: date || todayStr(), start: "10:00", end: "11:00", type: "meeting", location: "", notes: "" };
+  modal(`<h2>${e ? "Edit" : "Add"} meeting or event</h2><form class="form" id="f">
+    <label>Title<input name="title" required value="${esc(ev.title)}" placeholder="Monthly check-in"></label>
+    <div class="f3"><label>Date<input type="date" name="date" required value="${esc(ev.date)}"></label><label>Start<input type="time" name="start" value="${esc(ev.start)}"></label><label>End<input type="time" name="end" value="${esc(ev.end)}"></label></div>
+    <div class="f2"><label>Type<select name="type"><option value="meeting"${ev.type === "meeting" ? " selected" : ""}>Meeting</option><option value="event"${ev.type === "event" ? " selected" : ""}>Event</option></select></label>
+    <label>Where<input name="location" value="${esc(ev.location)}" placeholder="Video call, on site…"></label></div>
+    <label>Notes for the client<textarea name="notes">${esc(ev.notes)}</textarea></label>
+    <p class="small muted" style="margin:0">Times are Central. Leave the start time empty for an all-day item.</p>
+    <div class="row"><button type="button" class="btn ghost" data-close>Cancel</button><button class="btn">Save</button></div></form>`,
+    (w, close) => w.querySelector("#f").onsubmit = async (x) => {
+      x.preventDefault(); const f = Object.fromEntries(new FormData(x.target));
+      const n = { ...ev, ...f };
+      const list = S.doc.events.filter((y) => y.id !== n.id).concat(n);
+      close(); await post({ action: "setSection", client: S.client, section: "events", value: list }, "Saved to the calendar.");
+    });
+}
+function showDeadline(id) {
+  const d = S.doc.deadlines.find((x) => x.id === id); if (!d) return;
+  const ps = owners(d);
+  modal(`<p class="muted small" style="margin:0">${esc(d.phase)} · due ${esc(fmtDate(d.due))}</p><h2>${esc(d.title)}</h2>
+    <div class="note"><div class="meta">Guidance from North Star</div><p>${esc(d.guidance || "No guidance added yet.")}</p></div>
+    <h3 style="margin-top:18px">Who’s responsible</h3><div class="list">${ps.map((p) => { const mk = mark(p.id, d.id); return `<div class="li" style="grid-template-columns:34px minmax(0,1fr) auto"><span class="av">${esc(initials(p.name))}</span><div><b>${esc(p.name)}</b><div class="muted small">${esc(p.role)}</div></div>${mk ? `<span class="chip ${mk.v === "x" ? "ok" : mk.v === "Late" ? "late" : mk.v === "Missed" ? "miss" : ""}">${esc(markLabel(mk.v))}</span>` : (d.due < todayStr() ? '<span class="chip miss">Not marked</span>' : '<span class="chip">Open</span>')}</div>`; }).join("")}</div>
+    <div class="row">${isCons() ? `<a class="btn ghost" href="#settings" data-close>Edit in Settings</a>` : ""}<button class="btn" data-close>Close</button></div>`);
+}
+
+// ---------- Guidance ----------
+function vGuidance(m) {
+  const notes = [...S.doc.guidance].sort((a, b) => b.date.localeCompare(a.date));
+  m.innerHTML = `
+  <div class="head"><div><p class="kick">What we need from you, and why</p><h1>Guidance</h1></div>${isCons() ? `<button class="btn gold" id="newNote">New guidance note</button>` : ""}</div>
+  <div class="grid2"><div class="card"><h2>Notes from North Star</h2><div style="display:grid;gap:22px">${notes.map((g) => `
+    <div class="note"><div class="meta">${esc(fmtDate(g.date))} · ${esc(g.by)}</div><h3>${esc(g.title)}</h3><p>${esc(g.body)}</p>
+    ${isCons() ? `<button class="btn ghost sm" data-edit="${esc(g.id)}">Edit</button> <button class="btn danger sm" data-del="${esc(g.id)}">Delete</button>` : ""}</div>`).join("") || `<p class="muted">No notes yet.</p>`}</div></div>
+  <div class="card"><h2>Deadline guidance</h2><div class="list">${sortedDeadlines().map((d) => `<div class="li">${dateBox(d.due, "gold")}<div><b>${esc(d.title)}</b><div class="chips"><span class="chip phase">${esc(d.phase)}</span>${stateChip(deadlineState(d))}</div></div><button class="btn ghost sm" data-dl="${esc(d.id)}">Read</button></div>`).join("")}</div></div></div>`;
+  m.querySelectorAll("[data-dl]").forEach((b) => b.onclick = () => showDeadline(b.dataset.dl));
+  if (!isCons()) return;
+  $("#newNote").onclick = () => editNote(null);
+  m.querySelectorAll("[data-edit]").forEach((b) => b.onclick = () => editNote(S.doc.guidance.find((g) => g.id === b.dataset.edit)));
+  m.querySelectorAll("[data-del]").forEach((b) => b.onclick = () => post({ action: "setSection", client: S.client, section: "guidance", value: S.doc.guidance.filter((g) => g.id !== b.dataset.del) }, "Deleted."));
+}
+function editNote(g) {
+  const n = g || { id: "g" + uid(), date: todayStr(), by: S.user.name, title: "", body: "" };
+  modal(`<h2>${g ? "Edit" : "New"} guidance note</h2><form class="form" id="f"><label>Title<input name="title" required value="${esc(n.title)}"></label>
+    <label>Note<textarea name="body" required style="min-height:200px">${esc(n.body)}</textarea></label>
+    <div class="row"><button type="button" class="btn ghost" data-close>Cancel</button><button class="btn">Post</button></div></form>`,
+    (w, close) => w.querySelector("#f").onsubmit = async (x) => {
+      x.preventDefault(); const f = Object.fromEntries(new FormData(x.target));
+      const list = S.doc.guidance.filter((y) => y.id !== n.id).concat({ ...n, ...f });
+      close(); await post({ action: "setSection", client: S.client, section: "guidance", value: list }, "Posted.");
+    });
+}
+
+// ---------- Settings (consultants) ----------
+function vSettings(m) {
+  const doc = S.doc;
+  m.innerHTML = `
+  <div class="head"><div><p class="kick">North Star only</p><h1>Settings</h1></div></div>
+  <div class="set">
+  <div class="card"><h2>Clients</h2><div class="scroll"><table class="tbl"><thead><tr><th>Client</th><th></th></tr></thead><tbody>
+    ${S.clients.map((c) => `<tr><td><input data-cname="${esc(c.id)}" value="${esc(c.name)}" aria-label="Client name"></td><td style="white-space:nowrap"><button class="btn ghost sm" data-csave="${esc(c.id)}">Rename</button> <button class="btn danger sm" data-cdel="${esc(c.id)}">Delete</button></td></tr>`).join("")}
+    </tbody></table></div><form id="addClient" style="display:flex;gap:8px;margin-top:12px"><input name="name" placeholder="New client name" required><button class="btn">Add client</button></form></div>
+
+  ${doc ? `<div class="card"><h2>People on the chart · ${esc(clientName())}</h2><p class="small muted">The rows of the accountability chart. They don’t need a login to appear here.</p>
+    <div class="scroll"><table class="tbl" id="ptbl"><thead><tr><th>Name</th><th>Role</th><th></th></tr></thead><tbody>
+    ${doc.people.map((p) => `<tr data-id="${esc(p.id)}"><td><input class="pn" value="${esc(p.name)}" aria-label="Name"></td><td><input class="pr" value="${esc(p.role)}" aria-label="Role"></td><td><button class="btn danger sm" data-prm>Remove</button></td></tr>`).join("")}
+    </tbody></table></div><div style="display:flex;gap:8px;margin-top:12px"><button class="btn ghost" id="padd">Add person</button><button class="btn" id="psave">Save people</button></div></div>
+
+  <div class="card"><h2>Deadlines &amp; guidance · ${esc(clientName())}</h2><p class="small muted">Each deadline is a column on the chart and a gold item on the calendar.</p>
+    <div id="dlist" style="display:grid;gap:14px">${sortedDeadlines().map(dlRow).join("")}</div>
+    <div style="display:flex;gap:8px;margin-top:14px"><button class="btn ghost" id="dadd">Add deadline</button><button class="btn" id="dsave">Save deadlines</button></div></div>
+
+  <div class="card"><h2>Calendar link</h2><p class="small">If a calendar link was shared with the wrong person, make a new one. The old link stops working, and people will need to add the new one.</p><button class="btn ghost" id="refeed">Make a new calendar link</button></div>` : ""}
+
+  <div class="card"><h2>Portal logins</h2><p class="small muted">North Star consultants see every client. Client logins see only their own organization.${S.demo ? " In this demo every passcode is <b>demo</b>." : ""}</p>
+    <div class="scroll"><table class="tbl"><thead><tr><th>Name</th><th>Access</th><th>Title</th><th>Passcode</th><th></th></tr></thead><tbody>
+    ${S.users.map((u) => `<tr><td><b>${esc(u.name)}</b></td><td>${u.role === "consultant" ? "North Star · all clients" : esc((S.clients.find((c) => c.id === u.client) || {}).name || "—")}</td><td>${esc(u.title || "")}</td><td>${u.hasPasscode ? '<span class="chip ok">Set</span>' : u.id === "michael" ? '<span class="chip phase">Owner code</span>' : '<span class="chip miss">Not set</span>'}</td><td style="white-space:nowrap"><button class="btn ghost sm" data-uedit="${esc(u.id)}">Edit</button>${u.id !== S.user.id && u.id !== "michael" ? ` <button class="btn danger sm" data-udel="${esc(u.id)}">Remove</button>` : ""}</td></tr>`).join("")}
+    </tbody></table></div><button class="btn ghost" id="uadd" style="margin-top:12px">Add login</button></div>
+  </div>`;
+
+  // clients
+  $("#addClient").onsubmit = async (e) => { e.preventDefault(); const r = await post({ action: "saveClient", name: e.target.name.value }, "Client added."); if (!S.client && r.clients[0]) { S.client = r.clients[0].id; await loadDoc(); showApp(); } else showApp(); };
+  m.querySelectorAll("[data-csave]").forEach((b) => b.onclick = async () => { await post({ action: "saveClient", id: b.dataset.csave, name: m.querySelector(`[data-cname="${b.dataset.csave}"]`).value }, "Renamed."); showApp(); });
+  m.querySelectorAll("[data-cdel]").forEach((b) => b.onclick = () => modal(`<h2>Delete this client?</h2><p>This removes ${esc((S.clients.find((c) => c.id === b.dataset.cdel) || {}).name)} with its chart, calendar and guidance. It can’t be undone.</p><div class="row"><button class="btn ghost" data-close>Cancel</button><button class="btn danger" id="yes">Delete client</button></div>`,
+    (w, close) => w.querySelector("#yes").onclick = async () => { close(); await post({ action: "deleteClient", id: b.dataset.cdel }, "Client deleted."); S.client = S.clients[0]?.id || null; await loadDoc(); showApp(); }));
+  if (doc) {
+    // people
+    $("#padd").onclick = () => $("#ptbl tbody").insertAdjacentHTML("beforeend", `<tr data-id=""><td><input class="pn" aria-label="Name"></td><td><input class="pr" aria-label="Role"></td><td><button class="btn danger sm" data-prm>Remove</button></td></tr>`);
+    $("#ptbl").onclick = (e) => { if (e.target.matches("[data-prm]")) e.target.closest("tr").remove(); };
+    $("#psave").onclick = () => {
+      const list = [...m.querySelectorAll("#ptbl tbody tr")].map((tr) => ({ id: tr.dataset.id || tr.querySelector(".pn").value.toLowerCase().replace(/[^a-z0-9]+/g, "-").slice(0, 30) || "p" + uid(), name: tr.querySelector(".pn").value.trim(), role: tr.querySelector(".pr").value.trim() })).filter((p) => p.name);
+      post({ action: "setSection", client: S.client, section: "people", value: list }, "People saved.");
+    };
+    // deadlines
+    $("#dadd").onclick = () => { $("#dlist").insertAdjacentHTML("beforeend", dlRow({ id: "d" + uid(), title: "", due: todayStr(), phase: "Implement", guidance: "", appliesTo: "all" })); };
+    $("#dlist").onclick = (e) => { if (e.target.matches("[data-drm]")) e.target.closest(".dl").remove(); };
+    $("#dsave").onclick = () => {
+      const list = [...m.querySelectorAll(".dl")].map((el) => {
+        const boxes = [...el.querySelectorAll("[data-who]")];
+        const on = boxes.filter((x) => x.checked).map((x) => x.dataset.who);
+        return { id: el.dataset.id, title: el.querySelector(".dt").value.trim(), due: el.querySelector(".dd").value, phase: el.querySelector(".dp").value, guidance: el.querySelector(".dg").value, appliesTo: on.length === boxes.length ? "all" : on };
+      }).filter((d) => d.title && d.due);
+      post({ action: "setSection", client: S.client, section: "deadlines", value: list }, "Deadlines saved.");
+    };
+    $("#refeed").onclick = () => post({ action: "resetFeed", client: S.client }, "New calendar link made. Share it from the Calendar tab.");
+  }
+  // users
+  $("#uadd").onclick = () => editUser(null);
+  m.querySelectorAll("[data-uedit]").forEach((b) => b.onclick = () => editUser(S.users.find((u) => u.id === b.dataset.uedit)));
+  m.querySelectorAll("[data-udel]").forEach((b) => b.onclick = () => post({ action: "deleteUser", id: b.dataset.udel }, "Login removed."));
+}
+function dlRow(d) {
+  return `<div class="dl card" data-id="${esc(d.id)}" style="padding:14px;background:#fafbfc">
+    <div class="f3"><label>Deadline<input class="dt" value="${esc(d.title)}" placeholder="Budget draft"></label><label>Due<input class="dd" type="date" value="${esc(d.due)}"></label>
+    <label>Phase<select class="dp">${PHASES.map((p) => `<option${p === d.phase ? " selected" : ""}>${p}</option>`).join("")}</select></label></div>
+    <label style="margin-top:10px">Guidance<textarea class="dg" style="min-height:70px">${esc(d.guidance)}</textarea></label>
+    <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;margin-top:10px"><div class="checks"><span class="small muted">Applies to:</span>${S.doc.people.map((p) => `<label><input type="checkbox" data-who="${esc(p.id)}"${applies(d, p.id) ? " checked" : ""}>${esc(p.name)}</label>`).join("")}</div>
+    <button class="btn danger sm" data-drm>Remove</button></div></div>`;
+}
+function editUser(u) {
+  const x = u || { id: "", name: "", role: "client", title: "", client: S.client };
+  modal(`<h2>${u ? "Edit login" : "Add login"}</h2><form class="form" id="f">
+    <div class="f2"><label>Name<input name="name" required value="${esc(x.name)}"></label><label>Title<input name="title" value="${esc(x.title || "")}"></label></div>
+    <div class="f2"><label>Access<select name="role"${x.id === "michael" ? " disabled" : ""}><option value="consultant"${x.role === "consultant" ? " selected" : ""}>North Star consultant</option><option value="client"${x.role === "client" ? " selected" : ""}>Client</option></select></label>
+    <label>Client<select name="client">${S.clients.map((c) => `<option value="${esc(c.id)}"${c.id === x.client ? " selected" : ""}>${esc(c.name)}</option>`).join("")}</select></label></div>
+    <label>${u && u.hasPasscode ? "New passcode (leave empty to keep the current one)" : "Passcode (at least 6 characters)"}<input name="passcode" type="text" autocomplete="off" minlength="6"${u && u.hasPasscode ? "" : " required"}></label>
+    <p class="small muted" style="margin:0">Give the person their passcode in person or by text. They sign in with their name and this passcode.</p>
+    <div class="row"><button type="button" class="btn ghost" data-close>Cancel</button><button class="btn">Save</button></div></form>`,
+    (w, close) => w.querySelector("#f").onsubmit = async (e) => {
+      e.preventDefault(); const f = Object.fromEntries(new FormData(e.target));
+      if (x.id === "michael") f.role = "consultant";
+      try { await post({ action: "saveUser", id: x.id || undefined, ...f }, "Login saved."); close(); } catch {}
+    });
+}
+
+// ---------- boot ----------
+addEventListener("hashchange", () => S.user && route());
+$("#clientSel").onchange = async (e) => { S.client = e.target.value; const s = sess.get(); if (s) sess.set({ ...s, client: S.client }); await loadDoc(); showApp(); };
+$("#out").onclick = signOut;
+$("#loginForm").onsubmit = async (e) => {
+  e.preventDefault(); $("#lerr").textContent = "";
+  const btn = e.target.querySelector("button"); btn.disabled = true;
+  try { await signIn($("#lname").value.trim(), $("#lcode").value); }
+  catch (err) { $("#lerr").textContent = err.message; }
+  btn.disabled = false;
+};
+(async () => {
+  await detect();
+  if (S.demo) {
+    $("#demoNote").classList.remove("hidden");
+    $("#lname").outerHTML = `<select id="lname">${DEMO.users.map((u) => `<option>${esc(u.name)}</option>`).join("")}</select>`;
+    $("#lcode").value = "demo";
+  }
+  const s = sess.get();
+  if (s && s.name) { try { await signIn(s.name, s.code); return; } catch { sess.set(null); } }
+  $("#login").classList.remove("hidden");
+})();
+}
+</script>
+</body></html>

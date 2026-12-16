@@ -1,0 +1,9 @@
+{
+  "name": "northstar-site",
+  "private": true,
+  "type": "module",
+  "description": "North Star Sports Consultants website and client portal, on Netlify.",
+  "dependencies": {
+    "@netlify/blobs": "^10.7.13"
+  }
+}

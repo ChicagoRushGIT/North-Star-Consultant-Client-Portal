@@ -1,0 +1,259 @@
+{
+ "users": [
+  {
+   "id": "michael",
+   "name": "Michael Cockroft",
+   "role": "consultant",
+   "title": "Managing Director",
+   "client": null
+  },
+  {
+   "id": "murray",
+   "name": "Murray Findlay",
+   "role": "consultant",
+   "title": "Managing Director",
+   "client": null
+  },
+  {
+   "id": "david",
+   "name": "David Parker",
+   "role": "consultant",
+   "title": "Managing Director",
+   "client": null
+  },
+  {
+   "id": "lee",
+   "name": "Lee Picton",
+   "role": "client",
+   "title": "Client lead",
+   "client": "picton"
+  },
+  {
+   "id": "harry",
+   "name": "Harry Jewitt",
+   "role": "client",
+   "title": "Client team",
+   "client": "picton"
+  },
+  {
+   "id": "will",
+   "name": "Will Leighton",
+   "role": "client",
+   "title": "Client team",
+   "client": "picton"
+  }
+ ],
+ "clients": [
+  {
+   "id": "picton",
+   "name": "Lee Picton’s organization"
+  }
+ ],
+ "docs": {
+  "picton": {
+   "people": [
+    {
+     "id": "lee",
+     "name": "Lee Picton",
+     "role": "Client lead"
+    },
+    {
+     "id": "harry",
+     "name": "Harry Jewitt",
+     "role": "Role to confirm"
+    },
+    {
+     "id": "will",
+     "name": "Will Leighton",
+     "role": "Role to confirm"
+    }
+   ],
+   "deadlines": [
+    {
+     "id": "d1",
+     "title": "Goals & priorities agreed",
+     "due": "2027-01-15",
+     "phase": "Discover",
+     "guidance": "Come to the kickoff with your top three goals for the next 12 months and the biggest obstacle to each. We’ll agree the priorities together and lock them in here.",
+     "appliesTo": "all"
+    },
+    {
+     "id": "d2",
+     "title": "Org chart & role descriptions",
+     "due": "2027-01-29",
+     "phase": "Discover",
+     "guidance": "Send a current org chart and a one-paragraph description of each paid role: what they own, who they report to, and how their success is measured.",
+     "appliesTo": [
+      "lee"
+     ]
+    },
+    {
+     "id": "d3",
+     "title": "Budget draft for next season",
+     "due": "2027-02-12",
+     "phase": "Design",
+     "guidance": "Draft revenue and expense lines for next season using last season’s actuals as the starting point. Flag anything you are unsure about rather than leaving it out.",
+     "appliesTo": [
+      "lee",
+      "harry"
+     ]
+    },
+    {
+     "id": "d4",
+     "title": "Registration & tryout plan",
+     "due": "2027-02-26",
+     "phase": "Design",
+     "guidance": "Dates, pricing, communication timeline and who owns each step. Use the template in Guidance and share a draft before the monthly check-in.",
+     "appliesTo": "all"
+    },
+    {
+     "id": "d5",
+     "title": "Coach education plan",
+     "due": "2027-03-12",
+     "phase": "Implement",
+     "guidance": "List every coach with their current license and the next course they should take, with a target date. Include onboarding for new coaches.",
+     "appliesTo": [
+      "will"
+     ]
+    },
+    {
+     "id": "d6",
+     "title": "Spring marketing calendar",
+     "due": "2027-03-26",
+     "phase": "Implement",
+     "guidance": "Map every post, email and announcement for March to June against the season calendar. Hannah will review it with you.",
+     "appliesTo": [
+      "harry"
+     ]
+    },
+    {
+     "id": "d7",
+     "title": "Q1 review pre-work",
+     "due": "2027-04-09",
+     "phase": "Evaluate",
+     "guidance": "Score each priority from 1 to 5, add a sentence on what worked and what didn’t, and bring two questions for the review meeting.",
+     "appliesTo": "all"
+    },
+    {
+     "id": "d8",
+     "title": "Field & facility allocation plan",
+     "due": "2027-04-23",
+     "phase": "Implement",
+     "guidance": "Show which teams use which fields and times, and where you are short. We’ll look for savings and growth space together.",
+     "appliesTo": [
+      "lee",
+      "will"
+     ]
+    },
+    {
+     "id": "d9",
+     "title": "Staff recruiting & onboarding plan",
+     "due": "2027-05-14",
+     "phase": "Sustain",
+     "guidance": "Roles to fill before next season, where you will advertise, interview steps and a first-30-days onboarding checklist.",
+     "appliesTo": [
+      "lee"
+     ]
+    },
+    {
+     "id": "d10",
+     "title": "Mid-year review",
+     "due": "2027-06-11",
+     "phase": "Evaluate",
+     "guidance": "Full review of progress against the goals agreed in January. Pre-work goes out two weeks before.",
+     "appliesTo": "all"
+    }
+   ],
+   "events": [
+    {
+     "id": "e1",
+     "title": "Intro call",
+     "date": "2026-12-18",
+     "start": "10:00",
+     "end": "10:45",
+     "type": "meeting",
+     "location": "Video call",
+     "notes": "Introductions, how the portal works, and dates for the kickoff."
+    },
+    {
+     "id": "e2",
+     "title": "Kickoff workshop",
+     "date": "2027-01-08",
+     "start": "09:00",
+     "end": "12:00",
+     "type": "meeting",
+     "location": "On site",
+     "notes": "Goals, priorities and first 90-day plan. All three of you, please."
+    },
+    {
+     "id": "e3",
+     "title": "Monthly check-in",
+     "date": "2027-02-09",
+     "start": "11:00",
+     "end": "12:00",
+     "type": "meeting",
+     "location": "Video call",
+     "notes": "Review open deadlines and anything blocked."
+    },
+    {
+     "id": "e4",
+     "title": "Monthly check-in",
+     "date": "2027-03-09",
+     "start": "11:00",
+     "end": "12:00",
+     "type": "meeting",
+     "location": "Video call",
+     "notes": ""
+    },
+    {
+     "id": "e5",
+     "title": "Coach education evening",
+     "date": "2027-03-18",
+     "start": "18:30",
+     "end": "20:30",
+     "type": "event",
+     "location": "Club facility",
+     "notes": "Session for all coaches, led by North Star."
+    },
+    {
+     "id": "e6",
+     "title": "Q1 review meeting",
+     "date": "2027-04-16",
+     "start": "10:00",
+     "end": "11:30",
+     "type": "meeting",
+     "location": "On site",
+     "notes": "Bring the Q1 pre-work."
+    },
+    {
+     "id": "e7",
+     "title": "Monthly check-in",
+     "date": "2027-05-11",
+     "start": "11:00",
+     "end": "12:00",
+     "type": "meeting",
+     "location": "Video call",
+     "notes": ""
+    }
+   ],
+   "guidance": [
+    {
+     "id": "g1",
+     "date": "2026-12-16",
+     "by": "Michael Cockroft",
+     "title": "Welcome to your North Star portal",
+     "body": "Everything we agree lives here. The Accountability tab shows each deadline and who owns it: mark your own cells when something is done, or Late if it slipped. The Calendar tab has every meeting and event, and you can add it to your own Google Calendar from there. Guidance notes like this one explain what we need and why."
+    },
+    {
+     "id": "g2",
+     "date": "2026-12-16",
+     "by": "Michael Cockroft",
+     "title": "Before the kickoff workshop",
+     "body": "Please think about your top three goals for the next 12 months and the biggest obstacle to each. Short bullet points are fine. We’ll use them to set the first deadlines together."
+    }
+   ],
+   "marks": {},
+   "feedKey": ""
+  }
+ }
+}
