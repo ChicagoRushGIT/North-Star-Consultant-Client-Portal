@@ -67,6 +67,23 @@ async function signIn(req) {
   return user;
 }
 
+// One-time update for portals first set up with the early sample client ("Lee Picton's organization"):
+// renames it to ISLP and swaps the sample plan for the ISLP plan. Logins, passcodes and the calendar link stay.
+let migrated = false;
+async function migrateISLP() {
+  if (migrated) return;
+  const s = store();
+  const cs = await s.get("clients", { type: "json" });
+  if (cs && cs.some((c) => c.id === "picton" && /Picton/.test(c.name))) {
+    await update("clients", seed.clients, (list) => list.map((c) => (c.id === "picton" ? { ...c, name: "ISLP" } : c)));
+  }
+  const d = await s.get("doc-picton", { type: "json" });
+  if (d && !d.islpPlan && (d.deadlines || []).some((x) => x.title === "Goals & priorities agreed")) {
+    await update("doc-picton", emptyDoc(), (doc) => ({ ...doc, ...structuredClone(seed.docs.islp), marks: {}, feedKey: doc.feedKey, islpPlan: true }));
+  }
+  migrated = true;
+}
+
 const canSee = (user, clientId) => user.role === "consultant" || user.client === clientId;
 const mustConsult = (user) => { if (user.role !== "consultant") fail(403, "Only North Star consultants can do that."); };
 
@@ -95,6 +112,7 @@ function checkSection(section, value) {
 
 export default async (req) => {
   try {
+    await migrateISLP();
     const user = await signIn(req);
     const url = new URL(req.url);
 

@@ -26,31 +26,31 @@
    "name": "Lee Picton",
    "role": "client",
    "title": "Client lead",
-   "client": "picton"
+   "client": "islp"
   },
   {
    "id": "harry",
    "name": "Harry Jewitt",
    "role": "client",
    "title": "Client team",
-   "client": "picton"
+   "client": "islp"
   },
   {
    "id": "will",
    "name": "Will Leighton",
    "role": "client",
    "title": "Client team",
-   "client": "picton"
+   "client": "islp"
   }
  ],
  "clients": [
   {
-   "id": "picton",
-   "name": "Lee Picton’s organization"
+   "id": "islp",
+   "name": "ISLP"
   }
  ],
  "docs": {
-  "picton": {
+  "islp": {
    "people": [
     {
      "id": "lee",
@@ -71,28 +71,28 @@
    "deadlines": [
     {
      "id": "d1",
-     "title": "Goals & priorities agreed",
+     "title": "Summer ’27 recruitment goals",
      "due": "2027-01-15",
      "phase": "Discover",
-     "guidance": "Come to the kickoff with your top three goals for the next 12 months and the biggest obstacle to each. We’ll agree the priorities together and lock them in here.",
-     "appliesTo": "all"
-    },
-    {
-     "id": "d2",
-     "title": "Org chart & role descriptions",
-     "due": "2027-01-29",
-     "phase": "Discover",
-     "guidance": "Send a current org chart and a one-paragraph description of each paid role: what they own, who they report to, and how their success is measured.",
+     "guidance": "Agree how many players ISLP wants to place for the September 2027 start, split by York (York City FC / University of York) and London (Charlton Athletic / University of Greenwich), and by men’s and women’s. Every other deadline works back from these numbers.",
      "appliesTo": [
       "lee"
      ]
     },
     {
+     "id": "d2",
+     "title": "Recruitment funnel baseline",
+     "due": "2027-01-29",
+     "phase": "Discover",
+     "guidance": "Pull current numbers for the Summer ’27 class: form submissions, recruitment calls held, offers made and players committed. Note where each lead came from (website, Instagram, TikTok, YouTube, club referral) so we can see what is working.",
+     "appliesTo": "all"
+    },
+    {
      "id": "d3",
-     "title": "Budget draft for next season",
+     "title": "U.S. & Canada club partner target list",
      "due": "2027-02-12",
      "phase": "Design",
-     "guidance": "Draft revenue and expense lines for next season using last season’s actuals as the starting point. Flag anything you are unsure about rather than leaving it out.",
+     "guidance": "List the clubs and directors ISLP wants to reach. North Star will mark which ones we can introduce through our club network, and we’ll agree who makes each approach.",
      "appliesTo": [
       "lee",
       "harry"
@@ -100,67 +100,70 @@
     },
     {
      "id": "d4",
-     "title": "Registration & tryout plan",
+     "title": "Family info session plan",
      "due": "2027-02-26",
      "phase": "Design",
-     "guidance": "Dates, pricing, communication timeline and who owns each step. Use the template in Guidance and share a draft before the monthly check-in.",
-     "appliesTo": "all"
+     "guidance": "Plan two or three virtual info nights for players and parents: dates, run of show, who presents from York and London, and how families sign up. Families’ first questions are usually cost, degree, playing level and what happens after three years.",
+     "appliesTo": [
+      "harry",
+      "will"
+     ]
     },
     {
      "id": "d5",
-     "title": "Coach education plan",
+     "title": "Costs & FAQ sheet for families",
      "due": "2027-03-12",
      "phase": "Implement",
-     "guidance": "List every coach with their current license and the next course they should take, with a target date. Include onboarding for new coaches.",
+     "guidance": "The website promises families honest numbers on costs and trade-offs. Turn that into one page the recruitment team can send after every call: what’s included, what isn’t, typical total cost and the questions parents ask most.",
+     "appliesTo": [
+      "lee"
+     ]
+    },
+    {
+     "id": "d6",
+     "title": "Spring social & email calendar",
+     "due": "2027-03-26",
+     "phase": "Implement",
+     "guidance": "Map every Instagram, TikTok, YouTube and email touchpoint from April to June against recruitment milestones. Hannah will review it with you before it goes live.",
      "appliesTo": [
       "will"
      ]
     },
     {
-     "id": "d6",
-     "title": "Spring marketing calendar",
-     "due": "2027-03-26",
+     "id": "d7",
+     "title": "Inquiry response standard",
+     "due": "2027-04-09",
      "phase": "Implement",
-     "guidance": "Map every post, email and announcement for March to June against the season calendar. Hannah will review it with you.",
+     "guidance": "The apply form tells families the team will be in touch shortly. Agree what “shortly” means (for example, within two working days), who reviews highlight reels, and how follow-ups are tracked so no inquiry goes cold.",
      "appliesTo": [
       "harry"
      ]
     },
     {
-     "id": "d7",
-     "title": "Q1 review pre-work",
-     "due": "2027-04-09",
+     "id": "d8",
+     "title": "Q1 recruitment review pre-work",
+     "due": "2027-04-16",
      "phase": "Evaluate",
-     "guidance": "Score each priority from 1 to 5, add a sentence on what worked and what didn’t, and bring two questions for the review meeting.",
+     "guidance": "Update the funnel numbers from January, score each goal 1 to 5, and bring two questions for the review meeting.",
      "appliesTo": "all"
     },
     {
-     "id": "d8",
-     "title": "Field & facility allocation plan",
-     "due": "2027-04-23",
-     "phase": "Implement",
-     "guidance": "Show which teams use which fields and times, and where you are short. We’ll look for savings and growth space together.",
+     "id": "d9",
+     "title": "Commitment-to-arrival checklist",
+     "due": "2027-05-14",
+     "phase": "Sustain",
+     "guidance": "For every committed player: university admission, student visa steps, accommodation, flights, arrival date and first-week plan at the club. One owner per step, so families always know what comes next.",
      "appliesTo": [
       "lee",
       "will"
      ]
     },
     {
-     "id": "d9",
-     "title": "Staff recruiting & onboarding plan",
-     "due": "2027-05-14",
-     "phase": "Sustain",
-     "guidance": "Roles to fill before next season, where you will advertise, interview steps and a first-30-days onboarding checklist.",
-     "appliesTo": [
-      "lee"
-     ]
-    },
-    {
      "id": "d10",
-     "title": "Mid-year review",
+     "title": "Mid-year review: Summer ’27 class",
      "due": "2027-06-11",
      "phase": "Evaluate",
-     "guidance": "Full review of progress against the goals agreed in January. Pre-work goes out two weeks before.",
+     "guidance": "Full review against the January goals: players committed per site, cost per commitment, best lead sources, and what to change for the 2028 recruitment cycle.",
      "appliesTo": "all"
     }
    ],
@@ -177,13 +180,13 @@
     },
     {
      "id": "e2",
-     "title": "Kickoff workshop",
+     "title": "Kickoff workshop: Summer ’27 recruitment",
      "date": "2027-01-08",
-     "start": "09:00",
+     "start": "10:00",
      "end": "12:00",
      "type": "meeting",
-     "location": "On site",
-     "notes": "Goals, priorities and first 90-day plan. All three of you, please."
+     "location": "Video call",
+     "notes": "Goals for the Summer ’27 class, current numbers and the first 90-day plan. Lee, Harry and Will, please."
     },
     {
      "id": "e3",
@@ -193,7 +196,7 @@
      "end": "12:00",
      "type": "meeting",
      "location": "Video call",
-     "notes": "Review open deadlines and anything blocked."
+     "notes": "Funnel numbers, club introductions and anything blocked."
     },
     {
      "id": "e4",
@@ -207,26 +210,36 @@
     },
     {
      "id": "e5",
-     "title": "Coach education evening",
-     "date": "2027-03-18",
-     "start": "18:30",
-     "end": "20:30",
+     "title": "Family info night (proposed)",
+     "date": "2027-03-24",
+     "start": "19:00",
+     "end": "20:00",
      "type": "event",
-     "location": "Club facility",
-     "notes": "Session for all coaches, led by North Star."
+     "location": "Online",
+     "notes": "Virtual session for players and parents on the York and London programs. Date to confirm once the info session plan is agreed."
     },
     {
      "id": "e6",
-     "title": "Q1 review meeting",
-     "date": "2027-04-16",
-     "start": "10:00",
-     "end": "11:30",
-     "type": "meeting",
-     "location": "On site",
-     "notes": "Bring the Q1 pre-work."
+     "title": "Club directors briefing (proposed)",
+     "date": "2027-04-07",
+     "start": "12:00",
+     "end": "12:45",
+     "type": "event",
+     "location": "Online",
+     "notes": "Short briefing for partner club directors on the ISLP pathway, so they can recommend it to the right players."
     },
     {
      "id": "e7",
+     "title": "Q1 recruitment review",
+     "date": "2027-04-20",
+     "start": "10:00",
+     "end": "11:30",
+     "type": "meeting",
+     "location": "Video call",
+     "notes": "Bring the Q1 pre-work."
+    },
+    {
+     "id": "e8",
      "title": "Monthly check-in",
      "date": "2027-05-11",
      "start": "11:00",
@@ -241,15 +254,15 @@
      "id": "g1",
      "date": "2026-12-16",
      "by": "Michael Cockroft",
-     "title": "Welcome to your North Star portal",
-     "body": "Everything we agree lives here. The Accountability tab shows each deadline and who owns it: mark your own cells when something is done, or Late if it slipped. The Calendar tab has every meeting and event, and you can add it to your own Google Calendar from there. Guidance notes like this one explain what we need and why."
+     "title": "Welcome to the ISLP portal",
+     "body": "Everything we agree for the Summer ’27 recruitment push lives here. The Accountability tab shows each deadline and who owns it: mark your own cells when something is done, or Late if it slipped. The Calendar tab has every meeting and event, and you can add it to your own Google Calendar from there. Guidance notes like this one explain what we need and why."
     },
     {
      "id": "g2",
      "date": "2026-12-16",
      "by": "Michael Cockroft",
      "title": "Before the kickoff workshop",
-     "body": "Please think about your top three goals for the next 12 months and the biggest obstacle to each. Short bullet points are fine. We’ll use them to set the first deadlines together."
+     "body": "Please bring the current Summer ’27 numbers (inquiries, calls, offers, commitments) for York and London, plus your target for each. Rough figures are fine. We’ll use them to set the goals and the first deadlines together."
     }
    ],
    "marks": {},
