@@ -81,7 +81,40 @@ async function migrateISLP() {
   if (d && !d.islpPlan && (d.deadlines || []).some((x) => x.title === "Goals & priorities agreed")) {
     await update("doc-picton", emptyDoc(), (doc) => ({ ...doc, ...structuredClone(seed.docs.islp), marks: {}, feedKey: doc.feedKey, islpPlan: true }));
   }
+  await addJeff();
   migrated = true;
+}
+
+// One-time update: adds Jeff Dirkin (Full Rosters, paid ads) to the ISLP portal with a login,
+// a row on the accountability chart, his ads deadline and an introduction note.
+// Runs once; if Jeff is later removed in Settings he is not added back.
+async function addJeff() {
+  const s = store();
+  const done = (await s.get("migrations", { type: "json" })) || {};
+  if (done.jeff) return;
+  const cs = (await s.get("clients", { type: "json" })) || seed.clients;
+  const islp = cs.find((c) => c.name === "ISLP");
+  if (islp) {
+    const sd = seed.docs.islp;
+    const person = sd.people.find((p) => p.id === "jeff-dirkin");
+    const ads = sd.deadlines.find((d) => d.id === "d11");
+    const note = sd.guidance.find((g) => g.id === "g3");
+    const login = seed.users.find((u) => u.id === "jeff-dirkin");
+    await update("users", seed.users, (us) => {
+      if (!us.some((u) => u.id === "jeff-dirkin" || u.name.toLowerCase() === "jeff dirkin")) us.push({ ...login, client: islp.id });
+      return us;
+    });
+    await update(`doc-${islp.id}`, seed.docs[islp.id] || emptyDoc(), (d) => {
+      d.people = d.people || []; d.deadlines = d.deadlines || []; d.guidance = d.guidance || [];
+      if (!d.people.some((p) => p.id === "jeff-dirkin")) d.people.push(person);
+      if (!d.deadlines.some((x) => x.id === "d11")) d.deadlines.push(ads);
+      const spring = d.deadlines.find((x) => x.id === "d6" && /social/i.test(x.title));
+      if (spring && Array.isArray(spring.appliesTo) && !spring.appliesTo.includes("jeff-dirkin")) spring.appliesTo.push("jeff-dirkin");
+      if (!d.guidance.some((g) => g.id === "g3")) d.guidance.push(note);
+      return d;
+    });
+  }
+  await update("migrations", {}, (m) => ({ ...m, jeff: true }));
 }
 
 const canSee = (user, clientId) => user.role === "consultant" || user.client === clientId;

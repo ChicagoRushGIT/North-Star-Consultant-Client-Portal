@@ -41,6 +41,13 @@
    "role": "client",
    "title": "Client team",
    "client": "islp"
+  },
+  {
+   "id": "jeff-dirkin",
+   "name": "Jeff Dirkin",
+   "role": "client",
+   "title": "Full Rosters · paid ads (North Star contractor)",
+   "client": "islp"
   }
  ],
  "clients": [
@@ -66,6 +73,11 @@
      "id": "will",
      "name": "Will Leighton",
      "role": "Role to confirm"
+    },
+    {
+     "id": "jeff-dirkin",
+     "name": "Jeff Dirkin",
+     "role": "Full Rosters · Meta & Google ads"
     }
    ],
    "deadlines": [
@@ -77,6 +89,16 @@
      "guidance": "Agree how many players ISLP wants to place for the September 2027 start, split by York (York City FC / University of York) and London (Charlton Athletic / University of Greenwich), and by men’s and women’s. Every other deadline works back from these numbers.",
      "appliesTo": [
       "lee"
+     ]
+    },
+    {
+     "id": "d11",
+     "title": "Meta & Google ads plan and tracking",
+     "due": "2027-01-22",
+     "phase": "Design",
+     "guidance": "Full Rosters sets out the Summer ’27 paid ads plan for Meta (Facebook and Instagram) and Google: audiences, budget by month, and the creative needed. Tracking must be in place so every form submission shows which ad it came from, feeding the funnel baseline due January 29.",
+     "appliesTo": [
+      "jeff-dirkin"
      ]
     },
     {
@@ -124,9 +146,10 @@
      "title": "Spring social & email calendar",
      "due": "2027-03-26",
      "phase": "Implement",
-     "guidance": "Map every Instagram, TikTok, YouTube and email touchpoint from April to June against recruitment milestones. Hannah will review it with you before it goes live.",
+     "guidance": "Map every Instagram, TikTok, YouTube and email touchpoint from April to June against recruitment milestones, lined up with the paid ads schedule. Hannah will review it with you before it goes live.",
      "appliesTo": [
-      "will"
+      "will",
+      "jeff-dirkin"
      ]
     },
     {
@@ -263,6 +286,13 @@
      "by": "Michael Cockroft",
      "title": "Before the kickoff workshop",
      "body": "Please bring the current Summer ’27 numbers (inquiries, calls, offers, commitments) for York and London, plus your target for each. Rough figures are fine. We’ll use them to set the goals and the first deadlines together."
+    },
+    {
+     "id": "g3",
+     "date": "2026-12-18",
+     "by": "Michael Cockroft",
+     "title": "Meet Jeff Dirkin: paid ads",
+     "body": "Jeff Dirkin of Full Rosters works with North Star on ISLP’s Meta and Google ads. He has his own login and appears on the accountability chart. His first deadline is the ads plan and tracking setup on January 22, so leads can be traced back to the ads that brought them in."
     }
    ],
    "marks": {},
